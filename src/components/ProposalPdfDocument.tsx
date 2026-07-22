@@ -436,38 +436,9 @@ const styles = StyleSheet.create({
 // Shine Dezign Brand Logo Component for React-PDF
 const ShineDezignPdfLogo = () => (
   <View style={styles.logoContainer}>
-    <Svg width="40" height="35" viewBox="0 0 110 100">
-      {/* Top Left Diamond - Orange */}
-      <Rect
-        x="18"
-        y="12"
-        width="32"
-        height="32"
-        rx="4"
-        transform="rotate(45 34 28)"
-        fill="#EE5223"
-      />
-      {/* Bottom Left Diamond - Dark */}
-      <Rect
-        x="18"
-        y="52"
-        width="32"
-        height="32"
-        rx="4"
-        transform="rotate(45 34 68)"
-        fill="#1E293B"
-      />
-      {/* Right Diamond - Orange */}
-      <Rect
-        x="52"
-        y="32"
-        width="32"
-        height="32"
-        rx="4"
-        transform="rotate(45 68 48)"
-        fill="#EE5223"
-      />
-    </Svg>
+    <View style={{ width: 32, height: 32, backgroundColor: '#EE5223', borderRadius: 4, alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ fontSize: 16, fontFamily: 'Helvetica-Bold', color: '#FFFFFF' }}>SD</Text>
+    </View>
     <View>
       <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
         <Text style={styles.logoTextPrimary}>shine</Text>
@@ -607,7 +578,7 @@ export const ProposalPdfDocument: React.FC = () => {
 
         {/* Render each proposal section */}
         {PROPOSAL_SECTIONS.map((sec) => (
-          <View key={sec.id} style={styles.sectionContainer} wrap={false}>
+          <View key={sec.id} style={styles.sectionContainer}>
             {/* Section Header */}
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionNumber}>{sec.number}</Text>
