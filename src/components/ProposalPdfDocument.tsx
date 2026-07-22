@@ -31,7 +31,6 @@ const styles = StyleSheet.create({
   logoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
   },
   logoTextPrimary: {
     fontSize: 22,
@@ -106,11 +105,11 @@ const styles = StyleSheet.create({
     padding: 18,
     borderRadius: 6,
     marginVertical: 20,
-    gap: 15,
   },
   metadataItem: {
-    width: '45%',
-    marginBottom: 8,
+    width: '48%',
+    marginBottom: 10,
+    marginRight: '2%',
   },
   metadataLabel: {
     fontSize: 8,
@@ -213,7 +212,6 @@ const styles = StyleSheet.create({
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'baseline',
-    gap: 8,
     borderBottomWidth: 1.5,
     borderBottomColor: '#EE5223',
     paddingBottom: 6,
@@ -223,6 +221,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: 'Helvetica-Bold',
     color: '#EE5223',
+    marginRight: 8,
   },
   sectionTitle: {
     fontSize: 16,
@@ -436,7 +435,7 @@ const styles = StyleSheet.create({
 // Shine Dezign Brand Logo Component for React-PDF
 const ShineDezignPdfLogo = () => (
   <View style={styles.logoContainer}>
-    <View style={{ width: 32, height: 32, backgroundColor: '#EE5223', borderRadius: 4, alignItems: 'center', justifyContent: 'center' }}>
+    <View style={{ width: 32, height: 32, backgroundColor: '#EE5223', borderRadius: 4, alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
       <Text style={{ fontSize: 16, fontFamily: 'Helvetica-Bold', color: '#FFFFFF' }}>SD</Text>
     </View>
     <View>
@@ -624,15 +623,9 @@ export const ProposalPdfDocument: React.FC = () => {
                   )}
                   <View style={styles.tableRowHeader}>
                     {tbl.headers.map((h, hIdx) => (
-                      <Text
-                        key={hIdx}
-                        style={[
-                          styles.tableHeaderCell,
-                          { width: `${100 / tbl.headers.length}%` },
-                        ]}
-                      >
-                        {h}
-                      </Text>
+                      <View key={hIdx} style={{ flex: 1, paddingRight: 4 }}>
+                        <Text style={styles.tableHeaderCell}>{h}</Text>
+                      </View>
                     ))}
                   </View>
                   {tbl.rows.map((row, rIdx) => (
@@ -647,15 +640,9 @@ export const ProposalPdfDocument: React.FC = () => {
                       ]}
                     >
                       {row.map((cell, cIdx) => (
-                        <Text
-                          key={cIdx}
-                          style={[
-                            styles.tableCell,
-                            { width: `${100 / row.length}%` },
-                          ]}
-                        >
-                          {cell}
-                        </Text>
+                        <View key={cIdx} style={{ flex: 1, paddingRight: 4 }}>
+                          <Text style={styles.tableCell}>{cell}</Text>
+                        </View>
                       ))}
                     </View>
                   ))}
