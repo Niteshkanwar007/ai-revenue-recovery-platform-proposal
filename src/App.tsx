@@ -14,14 +14,6 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isPdfModalOpen, setIsPdfModalOpen] = useState<boolean>(false);
 
-  const handlePrint = () => {
-    // If user is on another tab when printing, switch to document tab for printing
-    setActiveTab('document');
-    setTimeout(() => {
-      window.print();
-    }, 200);
-  };
-
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-amber-500/30 selection:text-amber-200">
       {/* Top Header */}
@@ -65,11 +57,10 @@ export default function App() {
         </div>
       </footer>
 
-      {/* PDF Print Export Modal */}
+      {/* PDF Export Modal */}
       <PdfExportModal
         isOpen={isPdfModalOpen}
         onClose={() => setIsPdfModalOpen(false)}
-        onConfirmPrint={handlePrint}
       />
     </div>
   );
