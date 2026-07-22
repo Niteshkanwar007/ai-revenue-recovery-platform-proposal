@@ -570,18 +570,18 @@ export const ProposalPdfDocument: React.FC = () => {
       </Page>
 
       {/* PAGES 3+: PROPOSAL CONTENT SECTIONS (01 - 14) */}
-      <Page size="A4" style={styles.page}>
-        {/* Running Header */}
-        <View style={styles.header} fixed>
-          <Text style={styles.headerLeft}>
-            Shine Dezign Infonet (P) Ltd. | Product Engineering
-          </Text>
-          <Text style={styles.headerRight}>AI Revenue Recovery Platform Proposal</Text>
-        </View>
+      {PROPOSAL_SECTIONS.map((sec) => (
+        <Page key={sec.id} size="A4" style={styles.page}>
+          {/* Running Header */}
+          <View style={styles.header} fixed>
+            <Text style={styles.headerLeft}>
+              Shine Dezign Infonet (P) Ltd. | Product Engineering
+            </Text>
+            <Text style={styles.headerRight}>AI Revenue Recovery Platform Proposal</Text>
+          </View>
 
-        {/* Render each proposal section */}
-        {PROPOSAL_SECTIONS.map((sec) => (
-          <View key={sec.id} style={styles.sectionContainer}>
+          {/* Section Container */}
+          <View style={styles.sectionContainer}>
             {/* Section Header */}
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionNumber}>{sec.number}</Text>
@@ -620,38 +620,41 @@ export const ProposalPdfDocument: React.FC = () => {
 
             {/* Tables */}
             {sec.tables &&
-              sec.tables.map((tbl, tIdx) => (
-                <View key={tIdx} style={styles.tableContainer}>
-                  {tbl.caption && (
-                    <Text style={styles.tableCaption}>{tbl.caption}</Text>
-                  )}
-                  <View style={styles.tableRowHeader}>
-                    {tbl.headers.map((h, hIdx) => (
-                      <View key={hIdx} style={{ flex: 1, paddingRight: 4 }}>
-                        <Text style={styles.tableHeaderCell}>{h}</Text>
-                      </View>
-                    ))}
-                  </View>
-                  {tbl.rows.map((row, rIdx) => (
-                    <View
-                      key={rIdx}
-                      style={[
-                        styles.tableRow,
-                        {
-                          backgroundColor:
-                            rIdx % 2 === 1 ? '#F8FAFC' : '#FFFFFF',
-                        },
-                      ]}
-                    >
-                      {row.map((cell, cIdx) => (
-                        <View key={cIdx} style={{ flex: 1, paddingRight: 4 }}>
-                          <Text style={styles.tableCell}>{cell}</Text>
+              sec.tables.map((tbl, tIdx) => {
+                const colWidth = `${(100 / tbl.headers.length).toFixed(2)}%`;
+                return (
+                  <View key={tIdx} style={styles.tableContainer}>
+                    {tbl.caption && (
+                      <Text style={styles.tableCaption}>{tbl.caption}</Text>
+                    )}
+                    <View style={styles.tableRowHeader}>
+                      {tbl.headers.map((h, hIdx) => (
+                        <View key={hIdx} style={{ width: colWidth, paddingRight: 4 }}>
+                          <Text style={styles.tableHeaderCell}>{h}</Text>
                         </View>
                       ))}
                     </View>
-                  ))}
-                </View>
-              ))}
+                    {tbl.rows.map((row, rIdx) => (
+                      <View
+                        key={rIdx}
+                        style={[
+                          styles.tableRow,
+                          {
+                            backgroundColor:
+                              rIdx % 2 === 1 ? '#F8FAFC' : '#FFFFFF',
+                          },
+                        ]}
+                      >
+                        {row.map((cell, cIdx) => (
+                          <View key={cIdx} style={{ width: colWidth, paddingRight: 4 }}>
+                            <Text style={styles.tableCell}>{cell}</Text>
+                          </View>
+                        ))}
+                      </View>
+                    ))}
+                  </View>
+                );
+              })}
 
             {/* Recommendation */}
             {sec.recommendation && (
@@ -685,7 +688,7 @@ export const ProposalPdfDocument: React.FC = () => {
                 {sec.questionsToValidate.map((q, qIdx) => (
                   <View key={qIdx} style={styles.questionItem}>
                     <Text style={styles.bullet}>•</Text>
-                    <View style={{ flex: 1 }}>
+                    <View style={{ width: '95%' }}>
                       <Text style={styles.questionText}>{q}</Text>
                     </View>
                   </View>
@@ -693,22 +696,22 @@ export const ProposalPdfDocument: React.FC = () => {
               </View>
             )}
           </View>
-        ))}
 
-        {/* Running Footer */}
-        <View style={styles.footer} fixed>
-          <Text style={styles.footerLeft}>
-            Confidential | Shine Dezign Infonet (P) Ltd.
-          </Text>
-          <Text style={styles.footerCenter}>Doc Ref: SD-AIRR-2026-V2</Text>
-          <Text
-            style={styles.footerRight}
-            render={({ pageNumber, totalPages }) =>
-              `Page ${pageNumber} of ${totalPages}`
-            }
-          />
-        </View>
-      </Page>
+          {/* Running Footer */}
+          <View style={styles.footer} fixed>
+            <Text style={styles.footerLeft}>
+              Confidential | Shine Dezign Infonet (P) Ltd.
+            </Text>
+            <Text style={styles.footerCenter}>Doc Ref: SD-AIRR-2026-V2</Text>
+            <Text
+              style={styles.footerRight}
+              render={({ pageNumber, totalPages }) =>
+                `Page ${pageNumber} of ${totalPages}`
+              }
+            />
+          </View>
+        </Page>
+      ))}
     </Document>
   );
 };
