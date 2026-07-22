@@ -560,12 +560,7 @@ export const ProposalPdfDocument: React.FC = () => {
             Confidential | Shine Dezign Infonet (P) Ltd.
           </Text>
           <Text style={styles.footerCenter}>Doc Ref: SD-AIRR-2026-V2</Text>
-          <Text
-            style={styles.footerRight}
-            render={({ pageNumber, totalPages }) =>
-              `Page ${pageNumber} of ${totalPages}`
-            }
-          />
+          <Text style={styles.footerRight}>Executive Proposal</Text>
         </View>
       </Page>
 
@@ -703,12 +698,7 @@ export const ProposalPdfDocument: React.FC = () => {
               Confidential | Shine Dezign Infonet (P) Ltd.
             </Text>
             <Text style={styles.footerCenter}>Doc Ref: SD-AIRR-2026-V2</Text>
-            <Text
-              style={styles.footerRight}
-              render={({ pageNumber, totalPages }) =>
-                `Page ${pageNumber} of ${totalPages}`
-              }
-            />
+            <Text style={styles.footerRight}>Section {sec.number}</Text>
           </View>
         </Page>
       ))}
