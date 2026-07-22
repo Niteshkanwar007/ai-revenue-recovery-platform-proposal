@@ -99,17 +99,17 @@ const styles = StyleSheet.create({
     lineHeight: 1.5,
   },
   metadataGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
     backgroundColor: '#F1F5F9',
     padding: 18,
     borderRadius: 6,
     marginVertical: 20,
   },
-  metadataItem: {
-    width: '48%',
+  metadataRow: {
+    flexDirection: 'row',
     marginBottom: 10,
-    marginRight: '2%',
+  },
+  metadataItem: {
+    width: '50%',
   },
   metadataLabel: {
     fontSize: 8,
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 25,
     left: 40,
-    right: 40,
+    width: 515,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 25,
     left: 40,
-    right: 40,
+    width: 515,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -401,7 +401,6 @@ const styles = StyleSheet.create({
     fontSize: 8.5,
     fontFamily: 'Helvetica',
     color: '#475569',
-    flex: 1,
   },
 
   // Table of Contents Page Styles
@@ -423,7 +422,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontFamily: 'Helvetica-Bold',
     color: '#0F172A',
-    flex: 1,
   },
   tocSubtitle: {
     fontSize: 8,
@@ -480,23 +478,27 @@ export const ProposalPdfDocument: React.FC = () => {
 
         {/* Metadata Grid */}
         <View style={styles.metadataGrid}>
-          <View style={styles.metadataItem}>
-            <Text style={styles.metadataLabel}>Prepared For</Text>
-            <Text style={styles.metadataValue}>{PROPOSAL_METADATA.preparedFor}</Text>
+          <View style={styles.metadataRow}>
+            <View style={styles.metadataItem}>
+              <Text style={styles.metadataLabel}>Prepared For</Text>
+              <Text style={styles.metadataValue}>{PROPOSAL_METADATA.preparedFor}</Text>
+            </View>
+            <View style={styles.metadataItem}>
+              <Text style={styles.metadataLabel}>Prepared By</Text>
+              <Text style={styles.metadataValue}>{PROPOSAL_METADATA.preparedBy}</Text>
+            </View>
           </View>
-          <View style={styles.metadataItem}>
-            <Text style={styles.metadataLabel}>Prepared By</Text>
-            <Text style={styles.metadataValue}>{PROPOSAL_METADATA.preparedBy}</Text>
-          </View>
-          <View style={styles.metadataItem}>
-            <Text style={styles.metadataLabel}>Division</Text>
-            <Text style={styles.metadataValue}>{PROPOSAL_METADATA.division}</Text>
-          </View>
-          <View style={styles.metadataItem}>
-            <Text style={styles.metadataLabel}>Date & Release</Text>
-            <Text style={styles.metadataValue}>
-              {PROPOSAL_METADATA.date} | {PROPOSAL_METADATA.version}
-            </Text>
+          <View style={{ flexDirection: 'row' }}>
+            <View style={styles.metadataItem}>
+              <Text style={styles.metadataLabel}>Division</Text>
+              <Text style={styles.metadataValue}>{PROPOSAL_METADATA.division}</Text>
+            </View>
+            <View style={styles.metadataItem}>
+              <Text style={styles.metadataLabel}>Date & Release</Text>
+              <Text style={styles.metadataValue}>
+                {PROPOSAL_METADATA.date} | {PROPOSAL_METADATA.version}
+              </Text>
+            </View>
           </View>
         </View>
 
@@ -534,7 +536,9 @@ export const ProposalPdfDocument: React.FC = () => {
           {PROPOSAL_SECTIONS.map((sec) => (
             <View key={sec.id} style={styles.tocItem}>
               <Text style={styles.tocNumber}>{sec.number}</Text>
-              <Text style={styles.tocTitle}>{sec.title}</Text>
+              <View style={{ flex: 1, paddingRight: 8 }}>
+                <Text style={styles.tocTitle}>{sec.title}</Text>
+              </View>
               {sec.subtitle && (
                 <Text style={styles.tocSubtitle}>{sec.subtitle}</Text>
               )}
@@ -681,7 +685,9 @@ export const ProposalPdfDocument: React.FC = () => {
                 {sec.questionsToValidate.map((q, qIdx) => (
                   <View key={qIdx} style={styles.questionItem}>
                     <Text style={styles.bullet}>•</Text>
-                    <Text style={styles.questionText}>{q}</Text>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.questionText}>{q}</Text>
+                    </View>
                   </View>
                 ))}
               </View>
