@@ -90,7 +90,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
                 <Sparkles className="w-3 h-3" /> Senior Partner Deliverable Export
               </span>
               <h3 className="text-xl font-bold text-slate-100 tracking-tight">
-                Executive Proposal Delivery & Export Options
+                Choose Proposal Format
               </h3>
             </div>
           </div>
@@ -119,7 +119,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
             </label>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {/* Option 1: Review in Browser */}
+              {/* Option 1: Interactive Proposal */}
               <button
                 type="button"
                 onClick={() => setSelectedOption('browser')}
@@ -137,13 +137,16 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
                     <Check className="w-4 h-4 text-amber-400" />
                   )}
                 </div>
-                <span className="text-xs font-bold text-slate-100">Review in Browser</span>
+                <span className="text-xs font-bold text-slate-100">Interactive Proposal</span>
+                <span className="text-[10px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full inline-block mt-1.5 w-fit">
+                  Always up to date
+                </span>
                 <span className="text-[11px] text-slate-400 mt-1 leading-snug">
                   Interactive online document reader for clients
                 </span>
               </button>
 
-              {/* Option 2: Download Word (.docx) */}
+              {/* Option 2: Editable Word Document */}
               <button
                 type="button"
                 onClick={() => setSelectedOption('docx')}
@@ -161,13 +164,16 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
                     <Check className="w-4 h-4 text-amber-400" />
                   )}
                 </div>
-                <span className="text-xs font-bold text-slate-100">MS Word (.docx)</span>
+                <span className="text-xs font-bold text-slate-100">Editable Word Document</span>
+                <span className="text-[10px] font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-full inline-block mt-1.5 w-fit">
+                  ~900 KB
+                </span>
                 <span className="text-[11px] text-slate-400 mt-1 leading-snug">
                   Editable Word file with headers & tables
                 </span>
               </button>
 
-              {/* Option 3: Print / PDF (.pdf) */}
+              {/* Option 3: Client Presentation PDF */}
               <button
                 type="button"
                 onClick={() => setSelectedOption('pdf')}
@@ -185,7 +191,10 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
                     <Check className="w-4 h-4 text-amber-400" />
                   )}
                 </div>
-                <span className="text-xs font-bold text-slate-100">PDF Document (.pdf)</span>
+                <span className="text-xs font-bold text-slate-100">Client Presentation PDF</span>
+                <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full inline-block mt-1.5 w-fit">
+                  ~2.3 MB
+                </span>
                 <span className="text-[11px] text-slate-400 mt-1 leading-snug">
                   Vector PDF printout via browser engine
                 </span>
