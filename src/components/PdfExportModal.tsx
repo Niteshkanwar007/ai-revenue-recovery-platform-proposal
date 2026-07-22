@@ -28,7 +28,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
   isOpen,
   onClose,
 }) => {
-  const [selectedOption, setSelectedOption] = useState<'docx' | 'pdf' | 'browser'>('browser');
+  const [selectedOption, setSelectedOption] = useState<'docx' | 'browser'>('docx');
   const [isGenerating, setIsGenerating] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -51,15 +51,6 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
     }
   };
 
-  const handlePdfPrint = () => {
-    setSuccessMessage(null);
-    setErrorMessage(null);
-    onClose();
-    setTimeout(() => {
-      window.print();
-    }, 200);
-  };
-
   const handleOpenReaderMode = () => {
     setIsReaderModeOpen(true);
   };
@@ -68,7 +59,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
     <>
       {/* EXPORT & REVIEW MODAL */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fadeIn">
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
           {/* Subtle Ambient Glow */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -87,163 +78,59 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
             </div>
             <div>
               <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
-                <Sparkles className="w-3 h-3" /> Senior Partner Deliverable Export
+                <Sparkles className="w-3 h-3" /> Executive Proposal Export
               </span>
               <h3 className="text-xl font-bold text-slate-100 tracking-tight">
-                Choose Proposal Format
+                Export Executive Proposal (.docx)
               </h3>
             </div>
           </div>
 
-          {/* Document Ref & Filename Banner */}
-          <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span className="font-semibold text-slate-300">Proposal Title:</span>
-              <span className="text-amber-400 font-mono font-bold">SD-AIRR-2026-V2</span>
+          {/* Document Specs Card */}
+          <div className="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-slate-200">AI Revenue Recovery Platform Proposal</span>
+              <span className="text-amber-400 font-mono font-bold bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20">
+                ~24 KB (.docx)
+              </span>
             </div>
-            <p className="text-sm font-semibold text-slate-200">
-              {PROPOSAL_METADATA.title}
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Complete product engineering proposal with all 14 strategic sections, executive summaries, architectural principles, multi-horizon roadmaps, tables, and company overview.
             </p>
-            <div className="flex items-center gap-2 text-xs text-slate-400 pt-1 border-t border-slate-900">
+            <div className="flex items-center gap-3 text-[11px] text-slate-400 pt-2 border-t border-slate-900">
               <span>Prepared for: <strong className="text-slate-300">{PROPOSAL_METADATA.preparedFor}</strong></span>
               <span>•</span>
-              <span>Prepared by: <strong className="text-slate-300">{PROPOSAL_METADATA.preparedBy}</strong></span>
+              <span>Shine Dezign Infonet (P) Ltd.</span>
             </div>
           </div>
 
-          {/* Export Options Grid */}
-          <div className="space-y-3">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <FileType className="w-3.5 h-3.5 text-amber-400" />
-              Select Format / Review Mode:
-            </label>
+          {/* Delivery & Export Actions */}
+          <div className="space-y-3 pt-1">
+            <button
+              onClick={handleDocxDownload}
+              disabled={isGenerating}
+              className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 disabled:opacity-50 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-xl shadow-amber-500/15 transition-all cursor-pointer"
+            >
+              {isGenerating ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+                  <span>Generating Word Document (.docx)...</span>
+                </>
+              ) : (
+                <>
+                  <Download className="w-4 h-4" />
+                  <span>Download Word Proposal (.docx)</span>
+                </>
+              )}
+            </button>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {/* Option 1: Interactive Proposal */}
-              <button
-                type="button"
-                onClick={() => setSelectedOption('browser')}
-                className={`flex flex-col p-4 rounded-xl text-left border transition-all cursor-pointer relative ${
-                  selectedOption === 'browser'
-                    ? 'bg-amber-500/10 border-amber-500/60 shadow-lg shadow-amber-500/10'
-                    : 'bg-slate-950/60 border-slate-800 hover:border-slate-700 hover:bg-slate-950'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="p-2 rounded-lg bg-amber-500/20 text-amber-400">
-                    <Eye className="w-5 h-5" />
-                  </div>
-                  {selectedOption === 'browser' && (
-                    <Check className="w-4 h-4 text-amber-400" />
-                  )}
-                </div>
-                <span className="text-xs font-bold text-slate-100">Interactive Proposal</span>
-                <span className="text-[10px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full inline-block mt-1.5 w-fit">
-                  Always up to date
-                </span>
-                <span className="text-[11px] text-slate-400 mt-1 leading-snug">
-                  Interactive online document reader for clients
-                </span>
-              </button>
-
-              {/* Option 2: Editable Word Document */}
-              <button
-                type="button"
-                onClick={() => setSelectedOption('docx')}
-                className={`flex flex-col p-4 rounded-xl text-left border transition-all cursor-pointer relative ${
-                  selectedOption === 'docx'
-                    ? 'bg-amber-500/10 border-amber-500/60 shadow-lg shadow-amber-500/10'
-                    : 'bg-slate-950/60 border-slate-800 hover:border-slate-700 hover:bg-slate-950'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="p-2 rounded-lg bg-blue-500/20 text-blue-400">
-                    <FileType className="w-5 h-5" />
-                  </div>
-                  {selectedOption === 'docx' && (
-                    <Check className="w-4 h-4 text-amber-400" />
-                  )}
-                </div>
-                <span className="text-xs font-bold text-slate-100">Editable Word Document</span>
-                <span className="text-[10px] font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-full inline-block mt-1.5 w-fit">
-                  ~900 KB
-                </span>
-                <span className="text-[11px] text-slate-400 mt-1 leading-snug">
-                  Editable Word file with headers & tables
-                </span>
-              </button>
-
-              {/* Option 3: Client Presentation PDF */}
-              <button
-                type="button"
-                onClick={() => setSelectedOption('pdf')}
-                className={`flex flex-col p-4 rounded-xl text-left border transition-all cursor-pointer relative ${
-                  selectedOption === 'pdf'
-                    ? 'bg-amber-500/10 border-amber-500/60 shadow-lg shadow-amber-500/10'
-                    : 'bg-slate-950/60 border-slate-800 hover:border-slate-700 hover:bg-slate-950'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="p-2 rounded-lg bg-emerald-500/20 text-emerald-400">
-                    <Printer className="w-5 h-5" />
-                  </div>
-                  {selectedOption === 'pdf' && (
-                    <Check className="w-4 h-4 text-amber-400" />
-                  )}
-                </div>
-                <span className="text-xs font-bold text-slate-100">Client Presentation PDF</span>
-                <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full inline-block mt-1.5 w-fit">
-                  ~2.3 MB
-                </span>
-                <span className="text-[11px] text-slate-400 mt-1 leading-snug">
-                  Vector PDF printout via browser engine
-                </span>
-              </button>
-            </div>
-          </div>
-
-          {/* Action Button Based on Selection */}
-          <div className="space-y-3 pt-2 border-t border-slate-800/80">
-            {selectedOption === 'browser' && (
-              <button
-                onClick={handleOpenReaderMode}
-                className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-xl shadow-amber-500/15 transition-all cursor-pointer"
-              >
-                <BookOpen className="w-4 h-4" />
-                <span>Open Full Interactive Proposal in Browser</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            )}
-
-            {selectedOption === 'docx' && (
-              <button
-                onClick={handleDocxDownload}
-                disabled={isGenerating}
-                className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 disabled:opacity-50 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-xl shadow-blue-500/15 transition-all cursor-pointer"
-              >
-                {isGenerating ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Generating Word Document (.docx)...</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="w-4 h-4" />
-                    <span>Download Word Document (.docx)</span>
-                  </>
-                )}
-              </button>
-            )}
-
-            {selectedOption === 'pdf' && (
-              <button
-                onClick={handlePdfPrint}
-                className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-xl shadow-emerald-500/15 transition-all cursor-pointer"
-              >
-                <Printer className="w-4 h-4" />
-                <span>Print / Save as PDF (Vector PDF)</span>
-              </button>
-            )}
+            <button
+              onClick={handleOpenReaderMode}
+              className="w-full flex items-center justify-center gap-2.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 text-slate-200 font-semibold text-xs px-6 py-3 rounded-xl transition-all cursor-pointer"
+            >
+              <Eye className="w-4 h-4 text-amber-400" />
+              <span>Review Full Proposal in Browser Reader</span>
+            </button>
 
             {/* Status Messages */}
             {successMessage && (
@@ -264,7 +151,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
               <span>Shine Dezign Infonet (P) Ltd.</span>
               <button
                 onClick={onClose}
-                className="text-slate-400 hover:text-slate-200 transition-colors py-1 px-2"
+                className="text-slate-400 hover:text-slate-200 transition-colors py-1 px-2 cursor-pointer"
               >
                 Close Window
               </button>
@@ -296,18 +183,10 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
               <button
                 onClick={handleDocxDownload}
                 disabled={isGenerating}
-                className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg transition-all cursor-pointer"
+                className="flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-lg transition-all cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Download DOCX</span>
-              </button>
-
-              <button
-                onClick={handlePdfPrint}
-                className="flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-lg transition-all cursor-pointer"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Print / Save PDF</span>
               </button>
 
               <div className="h-5 w-px bg-slate-800 mx-1" />
