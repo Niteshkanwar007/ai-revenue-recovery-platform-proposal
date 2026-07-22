@@ -99,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-lg shadow-lg shadow-amber-500/10 hover:shadow-amber-500/20 transition-all cursor-pointer"
             >
               <Printer className="w-4 h-4" />
-              <span className="hidden sm:inline">Export Client PDF</span>
+              <span className="hidden sm:inline">Export / Review Proposal (PDF / DOCX)</span>
               <Download className="w-3.5 h-3.5 sm:hidden" />
             </button>
           </div>
